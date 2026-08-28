@@ -1,0 +1,98 @@
+<main class="page">
+  <article class="cv">
+
+    <header class="cv-header">
+      <h1>{{ perfil.nombre }}</h1>
+      <p class="subtitle">{{ perfil.titulo }}</p>
+      <p class="contact">
+        <a href="mailto:{{ perfil.email }}">{{ perfil.email }}</a>
+        <span class="sep">|</span>
+        <span>{{ perfil.ubicacion }}</span>
+        <span class="sep">|</span>
+        <a [href]="perfil.githubUrl" target="_blank" rel="noopener">{{ perfil.github }}</a>
+      </p>
+    </header>
+
+    <section class="cv-section">
+      <h2>Perfil</h2>
+      <p class="resumen">{{ perfil.resumen }}</p>
+    </section>
+
+    <section class="cv-section">
+      <h2>Experiencia</h2>
+      @for (exp of experiencias; track exp.puesto) {
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <span class="entry-title">{{ exp.puesto }}</span>
+              <span class="entry-org"> — {{ exp.organizacion }}</span>
+            </div>
+            <span class="entry-period">{{ exp.periodo }}</span>
+          </div>
+          <ul>
+            @for (b of exp.bullets; track b) {
+              <li>{{ b }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </section>
+
+    <section class="cv-section">
+      <h2>Proyectos</h2>
+      @for (proy of proyectos; track proy.nombre) {
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">{{ proy.nombre }}</span>
+          </div>
+          <p class="entry-stack">{{ proy.stack }}</p>
+          <ul>
+            @for (b of proy.bullets; track b) {
+              <li>{{ b }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </section>
+
+    <section class="cv-section">
+      <h2>Habilidades técnicas</h2>
+      <dl class="skills">
+        @for (grupo of habilidades; track grupo.categoria) {
+          <div class="skills-row">
+            <dt>{{ grupo.categoria }}</dt>
+            <dd>{{ grupo.items }}</dd>
+          </div>
+        }
+      </dl>
+    </section>
+
+    <section class="cv-section">
+      <h2>Educación</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">{{ educacion.titulo }}</span>
+          <span class="entry-period">{{ educacion.periodo }}</span>
+        </div>
+        <p class="entry-org">{{ educacion.institucion }}</p>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2>Idiomas</h2>
+      <dl class="skills">
+        @for (idioma of idiomas; track idioma.nombre) {
+          <div class="skills-row">
+            <dt>{{ idioma.nombre }}</dt>
+            <dd>{{ idioma.nivel }}</dd>
+          </div>
+        }
+      </dl>
+    </section>
+
+    <footer class="cv-footer">
+      <p>&copy; {{ anioActual }} {{ perfil.nombre }}</p>
+    </footer>
+
+  </article>
+</main>
